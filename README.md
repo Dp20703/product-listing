@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Mini Product Listing
 
-## Getting Started
+A small full-stack app: a product listing with an add form, search and category filter.
 
-First, run the development server:
+**Stack:** Next.js (App Router, JavaScript), Tailwind CSS, PostgreSQL, Zustand.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Database
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+PostgreSQL (tested locally with pgAdmin).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## How to run
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Install Node.js (LTS) and PostgreSQL.
+2. Create a database named `product_listing`.
+3. Run the script `db/schema.sql` against it (pgAdmin Query Tool or `psql`).
+   It creates the `products` table and inserts 12 sample rows.
+4. Copy `.env.example` to `.env.local` and set your Postgres password in `DATABASE_URL`.
+5. Install and start:
 
-## Learn More
+   ```bash
+   npm install
+   npm run dev
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+6. Open http://localhost:3000
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `GET /api/products` returns all products as JSON.
+- `POST /api/products` adds a product and returns `201`. Returns `400` with a
+  message if the name is missing, the category is missing, or the price is
+  missing, not a number, or negative.
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `app/api/products/route.js`: API route (GET and POST)
+- `app/page.js`: listing page (loading and error states)
+- `components/`: `ProductForm`, `ProductList`, `Filters`
+- `store/useFilterStore.js`: Zustand store (search text and selected category)
+- `lib/db.js`: PostgreSQL connection pool
+- `db/schema.sql`: table and sample data
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## AI tools
+
+I used Claude (an AI assistant) to help me learn Next.js, Zustand and PostgreSQL
+and to draft parts of the code. I went through the code and can explain it.
+
+## Not done
+
+- Bonus features (delete, sort by price, favourites) are not implemented.
+- No automated tests (not required).
+
+## What I would improve with more time
+
+- Move search and category filtering to the API (SQL `WHERE`) and add pagination for large datasets.
+- Add stricter validation with a schema library, plus a category list instead of free text.
+- Add a delete button and edit support.
+- Add automated tests for the API validation.
