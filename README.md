@@ -45,11 +45,6 @@ PostgreSQL (tested locally with pgAdmin).
 I used Claude (an AI assistant) to help me learn Next.js, Zustand and PostgreSQL
 and to draft parts of the code. I went through the code and can explain it.
 
-## Not done
-
-- Bonus features (delete, sort by price, favourites) are not implemented.
-- No automated tests (not required).
-
 ## What I would improve with more time
 
 - Move search and category filtering to the API (SQL `WHERE`) and add pagination for large datasets.
