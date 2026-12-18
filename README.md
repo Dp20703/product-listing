@@ -54,5 +54,5 @@ and to draft parts of the code. I went through the code and can explain it.
 
 - Move search and category filtering to the API (SQL `WHERE`) and add pagination for large datasets.
 - Add stricter validation with a schema library, plus a category list instead of free text.
-- Add a delete button and edit support.
+- Add edit support.
 - Add automated tests for the API validation.
