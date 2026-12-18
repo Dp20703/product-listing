@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Filters from "@/components/Filters";
-import ProductList from "@/components/ProductList";
 import ProductForm from "@/components/ProductForm";
+import ProductList from "@/components/ProductList";
+import { useEffect, useState } from "react";
 
 export default function Home() {
   const [products, setProducts] = useState([]);
@@ -30,6 +30,11 @@ export default function Home() {
     setProducts((prev) => [product, ...prev]);
   }
 
+  // Remove a deleted product from the list without refetching
+  function handleDeleted(id) {
+    setProducts((prev) => prev.filter((p) => p.id !== id));
+  }
+
   const categories = [...new Set(products.map((p) => p.category))].sort();
 
   return (
@@ -41,7 +46,9 @@ export default function Home() {
 
       {loading && <p className="text-gray-500">Loading products...</p>}
       {error && <p className="text-red-600">Error: {error}</p>}
-      {!loading && !error && <ProductList products={products} />}
+      {!loading && !error && (
+        <ProductList products={products} onDeleted={handleDeleted} />
+      )}
     </main>
   );
 }
