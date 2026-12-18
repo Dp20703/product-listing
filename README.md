@@ -30,6 +30,7 @@ PostgreSQL (tested locally with pgAdmin).
 - `POST /api/products` adds a product and returns `201`. Returns `400` with a
   message if the name is missing, the category is missing, or the price is
   missing, not a number, or negative.
+- `DELETE /api/products/:id` deletes a product. Returns `404` if it does not exist and `400` for an invalid id.
 
 ## Project structure
 
@@ -44,6 +45,10 @@ PostgreSQL (tested locally with pgAdmin).
 
 I used Claude (an AI assistant) to help me learn Next.js, Zustand and PostgreSQL
 and to draft parts of the code. I went through the code and can explain it.
+
+## Not done
+
+- The favourites list (second bonus store) is not implemented.
 
 ## What I would improve with more time
 
