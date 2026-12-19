@@ -11,18 +11,25 @@ PostgreSQL (tested locally with pgAdmin).
 ## How to run
 
 1. Install Node.js (LTS) and PostgreSQL.
-2. Create a database named `product_listing`.
-3. Run the script `db/schema.sql` against it (pgAdmin Query Tool or `psql`).
+2. Clone the repository and open the folder:
+
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/product-listing.git
+   cd product-listing
+   ```
+
+3. Create a database named `product_listing`.
+4. Run the script `db/schema.sql` against it (pgAdmin Query Tool or `psql`).
    It creates the `products` table and inserts 12 sample rows.
-4. Copy `.env.example` to `.env.local` and set your Postgres password in `DATABASE_URL`.
-5. Install and start:
+5. Copy `.env.example` to `.env.local` and set your Postgres password in `DATABASE_URL`.
+6. Install and start:
 
    ```bash
    npm install
    npm run dev
    ```
 
-6. Open http://localhost:3000
+7. Open http://localhost:3000
 
 ## API
 
