@@ -14,7 +14,7 @@ PostgreSQL (tested locally with pgAdmin).
 2. Clone the repository and open the folder:
 
    ```bash
-   git clone https://github.com/YOUR_USERNAME/product-listing.git
+   git clone https://github.com/Dp20703/product-listing.git
    cd product-listing
    ```
 
